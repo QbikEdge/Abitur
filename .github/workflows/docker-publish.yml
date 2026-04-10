@@ -1,6 +1,7 @@
 name: Publish container image to GHCR
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -36,6 +37,8 @@ jobs:
           images: ${{ steps.ghcr.outputs.image }}
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=1.0.${{ github.run_number }},enable=${{ github.ref == 'refs/heads/main' }}
+            type=sha,prefix=sha-,format=short
             type=semver,pattern={{version}}
 
       - name: Build and push

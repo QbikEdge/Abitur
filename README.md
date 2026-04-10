@@ -38,8 +38,9 @@ schedule/      Kalenderübersicht
 
 ## Deployment (Docker / Podman / Arcane)
 
-Ein fertiges **OCI-Image** wird per [GitHub Actions](.github/workflows/docker-publish.yml) nach **GitHub Container Registry (GHCR)** gepusht, sobald auf den Standard-Branch `main` gepusht wird oder ein Git-Tag `v*` (z. B. `v1.0.0`) gesetzt ist.
+Ein fertiges **OCI-Image** wird per [GitHub Actions](.github/workflows/docker-publish.yml) nach **GitHub Container Registry (GHCR)** gepusht: **automatisch bei jedem Push auf `main`** (neue Version pro Lauf) sowie bei Git-Tags `v*` (z. B. `v1.0.0`).
 
+- **Tags pro Build von `main`:** `latest`, `1.0.<GitHub-Run-Nummer>` (steigt mit jedem Workflow-Lauf) und `sha-<Kurzcommit>` — so kannst du ein bestimmtes Deployment nachvollziehen.
 - **Image-Referenz:** `ghcr.io/<GitHub-Benutzer-oder-Org>/<Repo-Name>:latest` (GHCR nutzt Kleinbuchstaben im Namen).
 - **Lokal bauen:** `docker build -t abitur:local .` (oder gleichwertig mit Podman).
 - **Arcane:** Lege ein Projekt an, das die [`compose.yaml`](compose.yaml) verwendet (oder Git-Sync mit `dockerComposePath: compose.yaml`). Setze `ABITUR_IMAGE` auf dein GHCR-Image (siehe [`.env.example`](.env.example)) und optional `ABITUR_PORT`. Bei **privatem** Package auf dem Host `podman login ghcr.io` bzw. Docker-Login ausführen.
